@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEXA Scan Analysis - Jacob Rankin</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css?v=__CACHE_BUST__">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    
+    <!-- Metric Tooltip -->
+    <div class="metric-tooltip"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>DEXA SCAN ANALYSIS</h1>
+                <div class="patient-info">
+                    <div class="info-item">
+                        <span class="info-label">Patient:</span>
+                        <span class="info-value">Jacob Rankin</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Date:</span>
+                        <span class="info-value">Oct 13, 2025</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Age:</span>
+                        <span class="info-value">27 years</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Height:</span>
+                        <span class="info-value">6'1" (73 in)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Weight:</span>
+                        <span class="info-value">184 lbs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="metrics-grid fade-in-on-scroll">
+            <div class="metric-card" data-tooltip-title="Total BMD" data-tooltip-text="Bone Mineral Density measures the calcium and mineral content in your bones. Your BMD of 1.206 g/cm² indicates strong, healthy bones with excellent mineral density.">
+                <div class="metric-label">Total BMD</div>
+                <div class="metric-value">1.206</div>
+                <div class="metric-status status-excellent">Excellent</div>
+            </div>
+            <div class="metric-card" data-tooltip-title="T-Score" data-tooltip-text="T-Score compares your bone density to a healthy 30-year-old adult. A score of +1.2 means your bones are 1.2 standard deviations above average - exceptionally strong! Scores above +1 are considered excellent.">
+                <div class="metric-label">T-Score</div>
+                <div class="metric-value">+1.2</div>
+                <div class="metric-status status-excellent">Above Average</div>
+            </div>
+            <div class="metric-card" data-tooltip-title="Body Fat Percentage" data-tooltip-text="Body fat percentage represents the proportion of your body weight that is fat tissue. At 27.8%, you're within the healthy range for males (18-28%). This includes both essential fat needed for body functions and storage fat.">
+                <div class="metric-label">Body Fat %</div>
+                <div class="metric-value">27.8%</div>
+                <div class="metric-status status-normal">Normal Range</div>
+            </div>
+            <div class="metric-card" data-tooltip-title="Body Mass Index (BMI)" data-tooltip-text="BMI is a measure of body fat based on height and weight. Your BMI of 24.3 falls in the 'Normal' range (18.5-24.9), indicating a healthy weight for your height of 6'1\". This is associated with lower health risks.">
+                <div class="metric-label">BMI</div>
+                <div class="metric-value">24.3</div>
+                <div class="metric-status status-good">Healthy</div>
+            </div>
+        </div>
+
+        <!-- Bone Density Section -->
+        <div class="section fade-in-on-scroll">
+            <div class="section-header">
+                <div class="section-icon">🦴</div>
+                <h2 class="section-title">Bone Mineral Density</h2>
+            </div>
+
+            <div class="info-box">
+                <h4>What is BMD?</h4>
+                <p>Bone Mineral Density (BMD) measures the amount of minerals (mainly calcium) in your bones. Higher BMD means stronger bones. Your T-score of <strong>+1.2</strong> indicates your bone density is above average for a healthy 30-year-old adult. This is excellent! A T-score between -1 and +1 is normal, and anything above +1 is considered very strong.</p>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-wrapper">
+                    <canvas id="bmdChart"></canvas>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Region</th>
+                            <th>BMD (g/cm²)</th>
+                            <th>Status</th>
+                            <th>Interpretation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lumbar Spine (L)</td>
+                            <td>1.163</td>
+                            <td><span class="score-badge score-excellent">Excellent</span></td>
+                            <td>Very strong lower back</td>
+                        </tr>
+                        <tr>
+                            <td>Pelvis</td>
+                            <td>1.299</td>
+                            <td><span class="score-badge score-excellent">Outstanding</span></td>
+                            <td>Exceptional hip strength</td>
+                        </tr>
+                        <tr>
+                            <td>Left Leg</td>
+                            <td>1.247</td>
+                            <td><span class="score-badge score-excellent">Excellent</span></td>
+                            <td>Strong leg bones</td>
+                        </tr>
+                        <tr>
+                            <td>Right Leg</td>
+                            <td>1.256</td>
+                            <td><span class="score-badge score-excellent">Excellent</span></td>
+                            <td>Strong leg bones</td>
+                        </tr>
+                        <tr>
+                            <td>Thoracic Spine (T)</td>
+                            <td>0.907</td>
+                            <td><span class="score-badge score-good">Good</span></td>
+                            <td>Healthy upper back</td>
+                        </tr>
+                        <tr>
+                            <td>Right Arm</td>
+                            <td>0.896</td>
+                            <td><span class="score-badge score-good">Good</span></td>
+                            <td>Healthy arm density</td>
+                        </tr>
+                        <tr>
+                            <td>Left Arm</td>
+                            <td>0.858</td>
+                            <td><span class="score-badge score-good">Good</span></td>
+                            <td>Healthy arm density</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Body Composition Section -->
+        <div class="section fade-in-on-scroll">
+            <div class="section-header">
+                <div class="section-icon">📊</div>
+                <h2 class="section-title">Body Composition</h2>
+            </div>
+
+            <div class="info-box">
+                <h4>Understanding Your Body Composition</h4>
+                <p>Your body is made up of different types of tissue. Fat mass (50 lbs, 27.8%) is your body fat, lean mass (130 lbs) includes muscle, organs, and water, and bone mineral content represents your skeleton. Your composition is within healthy ranges for an active 27-year-old male.</p>
+            </div>
+
+            <div class="body-visual">
+                <div class="composition-bars">
+                    <div class="comp-bar">
+                        <div class="comp-bar-label">
+                            <span style="color: #FF6B6B;">Fat Mass</span>
+                            <span>50.06 lbs (27.8%)</span>
+                        </div>
+                        <div class="comp-bar-track">
+                            <div class="comp-bar-fill bar-fat" style="width: 27.8%;">27.8%</div>
+                        </div>
+                    </div>
+
+                    <div class="comp-bar">
+                        <div class="comp-bar-label">
+                            <span style="color: #4ECDC4;">Lean Mass + BMC</span>
+                            <span>129.98 lbs (72.2%)</span>
+                        </div>
+                        <div class="comp-bar-track">
+                            <div class="comp-bar-fill bar-lean" style="width: 72.2%;">72.2%</div>
+                        </div>
+                    </div>
+
+                    <div class="comp-bar">
+                        <div class="comp-bar-label">
+                            <span style="color: #A8E6CF;">Total Weight</span>
+                            <span>180.04 lbs</span>
+                        </div>
+                        <div class="comp-bar-track">
+                            <div class="comp-bar-fill bar-bone" style="width: 100%;">100%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 20px; text-align: center;">Regional Fat Distribution</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="fatDistributionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 20px; text-align: center;">Body Fat % vs Age Reference</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="bodyFatAgeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Region</th>
+                            <th>Fat Mass (lbs)</th>
+                            <th>Lean Mass (lbs)</th>
+                            <th>Body Fat %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Trunk (Torso)</td>
+                            <td>27.61</td>
+                            <td>62.99</td>
+                            <td>30.5%</td>
+                        </tr>
+                        <tr>
+                            <td>Left Leg</td>
+                            <td>7.10</td>
+                            <td>20.63</td>
+                            <td>25.6%</td>
+                        </tr>
+                        <tr>
+                            <td>Right Leg</td>
+                            <td>7.57</td>
+                            <td>20.26</td>
+                            <td>27.2%</td>
+                        </tr>
+                        <tr>
+                            <td>Left Arm</td>
+                            <td>3.04</td>
+                            <td>8.52</td>
+                            <td>26.3%</td>
+                        </tr>
+                        <tr>
+                            <td>Right Arm</td>
+                            <td>2.46</td>
+                            <td>8.92</td>
+                            <td>21.6%</td>
+                        </tr>
+                        <tr>
+                            <td>Head</td>
+                            <td>2.28</td>
+                            <td>8.65</td>
+                            <td>20.9%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Additional Metrics -->
+        <div class="section fade-in-on-scroll">
+            <div class="section-header">
+                <div class="section-icon">📈</div>
+                <h2 class="section-title">Advanced Metrics</h2>
+            </div>
+
+            <div class="chart-grid">
+                <div>
+                    <h3 style="margin-bottom: 20px;">Adipose Indices</h3>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Measure</th>
+                                    <th>Value</th>
+                                    <th>Z-Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Body % Fat</td>
+                                    <td>27.8%</td>
+                                    <td>0.9</td>
+                                </tr>
+                                <tr>
+                                    <td>Fat Mass/Height²</td>
+                                    <td>6.60 kg/m²</td>
+                                    <td>0.4</td>
+                                </tr>
+                                <tr>
+                                    <td>Android/Gynoid Ratio</td>
+                                    <td>1.55</td>
+                                    <td>—</td>
+                                </tr>
+                                <tr>
+                                    <td>Trunk/Limb Fat Ratio</td>
+                                    <td>1.37</td>
+                                    <td>1.4</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 20px;">
+                        <h4>Android/Gynoid Ratio</h4>
+                        <p>This ratio compares abdominal fat (android) to hip/thigh fat (gynoid). Your ratio of 1.55 indicates you carry slightly more fat in your abdominal region, which is typical for males. Ratios below 1.0 are considered very low risk.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: 20px;">Lean Indices</h3>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Measure</th>
+                                    <th>Value</th>
+                                    <th>Z-Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Lean/Height²</td>
+                                    <td>16.4 kg/m²</td>
+                                    <td>-1.4</td>
+                                </tr>
+                                <tr>
+                                    <td>Appendicular Lean/Height²</td>
+                                    <td>7.30 kg/m²</td>
+                                    <td>-1.5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 20px;">
+                        <h4>Lean Mass Index</h4>
+                        <p>These metrics assess your muscle mass relative to your height. Z-scores of -1.4 and -1.5 indicate slightly below average muscle mass for your demographic. This could be an opportunity to focus on resistance training to build lean muscle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Takeaways -->
+        <div class="section fade-in-on-scroll">
+            <div class="section-header">
+                <div class="section-icon">💡</div>
+                <h2 class="section-title">Key Takeaways</h2>
+            </div>
+
+            <div style="display: grid; gap: 20px;">
+                <div class="info-box" style="border-left-color: var(--success);">
+                    <h4>✅ Excellent Bone Health</h4>
+                    <p>Your BMD T-score of +1.2 is outstanding for your age. This indicates very strong bones with minimal fracture risk. Continue weight-bearing exercise and ensure adequate calcium/vitamin D intake to maintain this.</p>
+                </div>
+
+                <div class="info-box" style="border-left-color: var(--success);">
+                    <h4>✅ Healthy BMI</h4>
+                    <p>Your BMI of 24.3 falls in the "Normal" range (18.5-24.9), indicating a healthy weight for your height. This is associated with lower health risks.</p>
+                </div>
+
+                <div class="info-box" style="border-left-color: var(--warning);">
+                    <h4>⚠️ Consider Muscle Building</h4>
+                    <p>Your lean mass indices (Z-scores of -1.4 to -1.5) suggest room for improvement in muscle mass. Incorporating resistance training 2-3 times per week with adequate protein intake (1.6-2.2g/kg body weight) could help optimize your body composition.</p>
+                </div>
+
+                <div class="info-box" style="border-left-color: var(--secondary);">
+                    <h4>📊 Body Fat in Normal Range</h4>
+                    <p>Your body fat percentage of 27.8% is within the acceptable range for males (18-28%). If you're looking to improve body composition, a combination of strength training and moderate caloric deficit could help reduce this while maintaining muscle.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>DEXA Scan performed at Schulte Wellness, Tipp City, OH</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">
+                Disclaimer: This is an analytical breakdown. Consult with your healthcare provider for medical advice.
+            </p>
+        </div>
+    </div>
+
+    <!-- Custom Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
